@@ -1,0 +1,29 @@
+{
+  "timeZone": "Asia/Kolkata",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      { "userSymbol": "Classroom", "version": "v1", "serviceId": "classroom" }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/classroom.coursework.students",
+    "https://www.googleapis.com/auth/classroom.profile.emails",
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Grade Pusher",
+      "logoUrl": "https://www.gstatic.com/images/icons/material/system_gm/2x/school_gm_blue_48dp.png",
+      "homepageTrigger": { "runFunction": "onHomepage" },
+      "universalActions": [
+        { "label": "Start over", "runFunction": "universalResetAction" }
+      ]
+    },
+    "sheets": {
+      "homepageTrigger": { "runFunction": "onHomepage", "enabled": true }
+    }
+  }
+}
